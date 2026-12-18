@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrats d'interface SO-101</title>
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --surface: #ffffff;
+    --text: #1d1d1f;
+    --muted: #5f6368;
+    --border: #dcdcd8;
+    --accent: #2f6fdf;
+    --accent-soft: #e6eefc;
+    --warn: #b35c00;
+    --warn-soft: #fff3e3;
+    --code-bg: #f0f0ec;
+    --b0: #7a5af5; --b1: #2f6fdf; --b2: #0f8a6a; --b3: #c2410c; --b4: #b8326b; --b5: #4b5563;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141416; --surface: #1d1d21; --text: #e8e8ea; --muted: #a0a0a8;
+      --border: #34343a; --accent: #7aa7ff; --accent-soft: #1f2a40;
+      --warn: #ffb35c; --warn-soft: #33260f; --code-bg: #26262b;
+      --b0: #a48dff; --b1: #7aa7ff; --b2: #4fd1a8; --b3: #ff9a5c; --b4: #ff7fb0; --b5: #a0a7b4;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141416; --surface: #1d1d21; --text: #e8e8ea; --muted: #a0a0a8;
+    --border: #34343a; --accent: #7aa7ff; --accent-soft: #1f2a40;
+    --warn: #ffb35c; --warn-soft: #33260f; --code-bg: #26262b;
+    --b0: #a48dff; --b1: #7aa7ff; --b2: #4fd1a8; --b3: #ff9a5c; --b4: #ff7fb0; --b5: #a0a7b4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 12px; }
+  h3 { font-size: 1.05rem; margin: 0 0 8px; }
+  p.lead { color: var(--muted); margin: 0 0 24px; }
+  code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .88em;
+         background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; width: 100%; min-width: 640px; height: auto; }
+  .diagram text { font-family: system-ui, sans-serif; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .brick { border-left: 4px solid var(--c); }
+  .brick .tag { display: inline-block; font-size: .75rem; font-weight: 600; color: var(--c);
+                text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+  .brick ul { margin: 6px 0 0; padding-left: 18px; }
+  .brick li { margin: 2px 0; }
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  .contract-title { display: flex; align-items: baseline; gap: 10px; margin: 28px 0 8px; flex-wrap: wrap; }
+  .contract-title h3 { margin: 0; }
+  .contract-title span { color: var(--muted); font-size: .88rem; }
+  .warn { background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 10px; padding: 14px 18px; }
+  .warn h3 { color: var(--warn); }
+  .warn ul { margin: 0; padding-left: 18px; }
+  .tree { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; white-space: pre;
+          overflow-x: auto; margin: 8px 0 0; }
+  footer { color: var(--muted); font-size: .82rem; margin-top: 40px; }
+  @page { size: A4; margin: 14mm 12mm; }
+  @media print {
+    html:root:not([data-theme="light"]) {
+      --bg: #ffffff; --surface: #ffffff; --text: #1d1d1f; --muted: #5f6368;
+      --border: #dcdcd8; --accent: #2f6fdf; --accent-soft: #e6eefc;
+      --warn: #b35c00; --warn-soft: #fff3e3; --code-bg: #f0f0ec;
+      --b0: #7a5af5; --b1: #2f6fdf; --b2: #0f8a6a; --b3: #c2410c; --b4: #b8326b; --b5: #4b5563;
+    }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 13px; }
+    main { padding: 0; max-width: none; }
+    .diagram svg { min-width: 0; }
+    .card, .table-wrap, .warn, tr { break-inside: avoid; }
+    h2, .contract-title { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Contrats d'interface — SO-101 + LeRobot</h1>
+  <p class="lead">Les briques du pipeline téléop → dataset → entraînement ACT → inférence, et ce que chacune promet à la suivante (nom, forme, type, unité, fréquence).</p>
+
+  <h2>Vue d'ensemble</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 1000 300" role="img" aria-label="Pipeline des six briques">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/>
+        </marker>
+      </defs>
+      <!-- top row -->
+      <g font-size="14" font-weight="600" text-anchor="middle">
+        <rect x="10" y="30" width="150" height="70" rx="10" fill="var(--surface)" stroke="var(--b0)" stroke-width="2"/>
+        <text x="85" y="60" fill="var(--b0)">[0] Matériel</text>
+        <text x="85" y="80" fill="var(--muted)" font-weight="400" font-size="12">moteurs, caméra, USB</text>
+
+        <rect x="210" y="30" width="170" height="70" rx="10" fill="var(--surface)" stroke="var(--b1)" stroke-width="2"/>
+        <text x="295" y="60" fill="var(--b1)">[1] Acquisition</text>
+        <text x="295" y="80" fill="var(--muted)" font-weight="400" font-size="12">lerobot-record, 30 Hz</text>
+
+        <rect x="430" y="30" width="160" height="70" rx="10" fill="var(--surface)" stroke="var(--b2)" stroke-width="2"/>
+        <text x="510" y="60" fill="var(--b2)">[2] Dataset</text>
+        <text x="510" y="80" fill="var(--muted)" font-weight="400" font-size="12">data / meta / videos</text>
+
+        <rect x="640" y="30" width="160" height="70" rx="10" fill="var(--surface)" stroke="var(--b3)" stroke-width="2"/>
+        <text x="720" y="60" fill="var(--b3)">[3] Entraînement</text>
+        <text x="720" y="80" fill="var(--muted)" font-weight="400" font-size="12">lerobot-train (Colab)</text>
+
+        <rect x="830" y="30" width="160" height="70" rx="10" fill="var(--surface)" stroke="var(--b4)" stroke-width="2"/>
+        <text x="910" y="60" fill="var(--b4)">[4] Checkpoint</text>
+        <text x="910" y="80" fill="var(--muted)" font-weight="400" font-size="12">poids + normaliseurs</text>
+
+        <!-- bottom -->
+        <rect x="600" y="200" width="200" height="70" rx="10" fill="var(--surface)" stroke="var(--b5)" stroke-width="2"/>
+        <text x="700" y="230" fill="var(--b5)">[5] Inférence</text>
+        <text x="700" y="250" fill="var(--muted)" font-weight="400" font-size="12">lerobot-rollout (CPU)</text>
+      </g>
+      <g stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#arr)">
+        <line x1="160" y1="65" x2="206" y2="65"/>
+        <line x1="380" y1="65" x2="426" y2="65"/>
+        <line x1="590" y1="65" x2="636" y2="65"/>
+        <line x1="800" y1="65" x2="826" y2="65"/>
+        <path d="M910,100 L910,235 L804,235"/>
+        <path d="M600,235 L85,235 L85,104"/>
+      </g>
+      <g font-size="11.5" fill="var(--accent)" text-anchor="middle" font-weight="600">
+        <text x="183" y="122">A</text>
+        <text x="403" y="122">B</text>
+        <text x="613" y="122">C</text>
+        <text x="925" y="170" text-anchor="start">D</text>
+        <text x="340" y="225">E : actions → moteurs, images ← caméra</text>
+      </g>
+      <g font-size="11" fill="var(--muted)" text-anchor="middle">
+        <text x="183" y="138">ticks, images</text>
+        <text x="403" y="138">frames 30 Hz</text>
+        <text x="613" y="138">info.json</text>
+      </g>
+    </svg>
+  </div>
+
+  <h2>Les briques</h2>
+  <div class="grid">
+    <div class="card brick" style="--c: var(--b0)">
+      <span class="tag">Brique 0</span>
+      <h3>Matériel et pilotes</h3>
+      <ul>
+        <li>Moteurs Feetech <code>STS3215</code> ×6 par bras, bus série</li>
+        <li>USB CH343 → <code>/dev/ttyACM*</code> (via usbipd sous WSL2)</li>
+        <li>Caméra <code>USB2.0_CAM1</code> → <code>/dev/video0</code>, montée au poignet</li>
+        <li>Calibration : ticks bruts → unités LeRobot</li>
+      </ul>
+    </div>
+    <div class="card brick" style="--c: var(--b1)">
+      <span class="tag">Brique 1</span>
+      <h3>Acquisition / téléopération</h3>
+      <ul>
+        <li>Leader <code>orange_leader_arm</code> → follower <code>orange_follower_arm</code></li>
+        <li>Boucle cadencée à 30 Hz : lecture moteurs + dernière image, envoi action, écriture frame</li>
+        <li>Une frame = un état, une image, une action, au même instant</li>
+      </ul>
+    </div>
+    <div class="card brick" style="--c: var(--b2)">
+      <span class="tag">Brique 2</span>
+      <h3>Dataset LeRobot v3.0</h3>
+      <ul>
+        <li>Trois dossiers : <code>data/</code>, <code>meta/</code>, <code>videos/</code></li>
+        <li>Épisodes concaténés dans les mêmes fichiers</li>
+        <li><code>meta/info.json</code> = le contrat de référence</li>
+      </ul>
+    </div>
+    <div class="card brick" style="--c: var(--b3)">
+      <span class="tag">Brique 3</span>
+      <h3>Entraînement ACT</h3>
+      <ul>
+        <li>ResNet18 (image) + transformer + VAE (entraînement seul)</li>
+        <li>1 observation en entrée → chunk de 100 actions en sortie</li>
+        <li>Normalisation mean/std à partir de <code>stats.json</code></li>
+      </ul>
+    </div>
+    <div class="card brick" style="--c: var(--b4)">
+      <span class="tag">Brique 4</span>
+      <h3>Checkpoint de la policy</h3>
+      <ul>
+        <li><code>model.safetensors</code> + <code>config.json</code></li>
+        <li>Pré/post-processeurs avec les stats de normalisation embarquées</li>
+        <li>Publié sur le Hub : <code>PaulTannous/hf_act_recordpolicy0</code></li>
+      </ul>
+    </div>
+    <div class="card brick" style="--c: var(--b5)">
+      <span class="tag">Brique 5</span>
+      <h3>Inférence (rollout)</h3>
+      <ul>
+        <li>Mêmes caméras, noms, résolution et unités qu'à l'enregistrement</li>
+        <li>Prédit 100 actions, les joue à 30 Hz, puis redemande</li>
+        <li>Tourne sur CPU (<code>--policy.device=cpu</code>)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Les contrats</h2>
+
+  <div class="contract-title"><h3>A · Matériel → Acquisition</h3><span>pilotes moteurs + caméra</span></div>
+  <div class="table-wrap"><table>
+    <tr><th>Élément</th><th>Format</th><th>Unité / valeur</th><th>Remarque</th></tr>
+    <tr><td>Position moteur brute</td><td>int</td><td>ticks 0 → 4095 (un tour)</td><td>lue par <code>sync_read("Present_Position")</code></td></tr>
+    <tr><td>Calibration</td><td>JSON par bras</td><td><code>id</code>, <code>drive_mode</code>, <code>homing_offset</code>, <code>range_min</code>, <code>range_max</code></td><td><code>~/.cache/huggingface/lerobot/calibration/robots/so_follower/orange_follower_arm.json</code> (et <code>teleoperators/so_leader/…</code>)</td></tr>
+    <tr><td>Articulations 1 à 5</td><td>float</td><td><b>degrés</b></td><td><code>use_degrees=True</code> (défaut)</td></tr>
+    <tr><td>Pince</td><td>float</td><td><b>0 → 100</b> (% d'ouverture)</td><td>mode <code>RANGE_0_100</code></td></tr>
+    <tr><td>Image caméra</td><td>uint8 H×W×3</td><td>RGB 640×480, 30 fps</td><td>capture MJPG, backend V4L2, thread en arrière-plan</td></tr>
+  </table></div>
+
+  <div class="contract-title"><h3>B · Acquisition → Dataset</h3><span>une frame toutes les 1/30 s</span></div>
+  <div class="table-wrap"><table>
+    <tr><th>Clé</th><th>dtype</th><th>Shape</th><th>Contenu</th></tr>
+    <tr><td><code>observation.state</code></td><td>float32</td><td>[6]</td><td>positions mesurées du follower</td></tr>
+    <tr><td><code>action</code></td><td>float32</td><td>[6]</td><td>positions du leader (= commande envoyée au follower)</td></tr>
+    <tr><td><code>observation.images.front</code></td><td>video</td><td>[480, 640, 3]</td><td>image la plus récente au moment de la lecture moteurs</td></tr>
+    <tr><td><code>task</code></td><td>str</td><td>—</td><td><code>"Grab the black cube"</code> (stocké via <code>task_index</code>)</td></tr>
+    <tr><td><code>timestamp</code></td><td>float32</td><td>[1]</td><td><code>frame_index / fps</code> — calculé, pas mesuré</td></tr>
+  </table></div>
+  <p style="color:var(--muted);font-size:.88rem;margin:8px 2px 0">Ordre des 6 valeurs : <code>shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll, gripper</code> (suffixe <code>.pos</code>).</p>
+
+  <div class="contract-title"><h3>C · Dataset → Entraînement</h3><span>format LeRobot v3.0</span></div>
+  <div class="card">
+    <div class="tree">cube-40ep/
+├── data/chunk-000/file-000.parquet          1 ligne par frame, tous les épisodes (nouveau fichier au-delà de 100 Mo)
+├── meta/
+│   ├── info.json                            fps, features, shapes, dtypes, codec, chemins
+│   ├── stats.json                           min, max, mean, std, q01…q99 par colonne
+│   ├── tasks.parquet                        texte des tâches
+│   └── episodes/chunk-000/file-000.parquet  début/fin de chaque épisode dans data et vidéos
+└── videos/observation.images.front/chunk-000/file-000.mp4   1 vidéo par caméra, épisodes à la suite</div>
+  </div>
+  <div class="table-wrap" style="margin-top:12px"><table>
+    <tr><th>Paramètre</th><th>Valeur (dataset enregistré)</th></tr>
+    <tr><td>Version du format</td><td><code>codebase_version: v3.0</code></td></tr>
+    <tr><td>Fréquence</td><td>30 fps</td></tr>
+    <tr><td>Volume</td><td>40 épisodes, 21 113 frames (≈ 17,6 s par épisode en moyenne)</td></tr>
+    <tr><td>Vidéo</td><td>AV1, yuv420p, crf 30, GOP 2, décodage pyav</td></tr>
+    <tr><td>Colonnes d'index</td><td><code>index</code>, <code>episode_index</code>, <code>frame_index</code>, <code>task_index</code></td></tr>
+    <tr><td>Synchronisation image ↔ ligne</td><td>timestamp de la ligne + décalage de l'épisode, tolérance 1e-4 s</td></tr>
+  </table></div>
+
+  <div class="contract-title"><h3>D · Entraînement → Checkpoint</h3><span>ce que ACT consomme et produit</span></div>
+  <div class="table-wrap"><table>
+    <tr><th>Côté</th><th>Élément</th><th>Détail</th></tr>
+    <tr><td>Entrée</td><td><code>observation.state</code></td><td>[6], normalisé mean/std</td></tr>
+    <tr><td>Entrée</td><td><code>observation.images.front</code></td><td>3×480×640, normalisée mean/std → ResNet18</td></tr>
+    <tr><td>Entrée</td><td>Historique</td><td><code>n_obs_steps=1</code> : pas de mémoire du passé</td></tr>
+    <tr><td>Cible</td><td><code>action</code></td><td>chunk de <b>100</b> actions futures (<code>chunk_size=100</code>, ≈ 3,3 s)</td></tr>
+    <tr><td>Non utilisé</td><td><code>task</code></td><td>ACT ignore le texte (SmolVLA, lui, l'utilise)</td></tr>
+    <tr><td>Sortie</td><td>Checkpoint</td><td>poids, <code>config.json</code>, pré/post-processeurs avec <code>stats.json</code> embarqué</td></tr>
+  </table></div>
+
+  <div class="contract-title"><h3>E · Checkpoint → Inférence → Matériel</h3><span>la boucle se referme</span></div>
+  <div class="table-wrap"><table>
+    <tr><th>Doit être identique à l'enregistrement</th><th>Pourquoi</th></tr>
+    <tr><td>Nom de la caméra (<code>front</code>)</td><td>la policy cherche la clé <code>observation.images.front</code></td></tr>
+    <tr><td>Résolution 640×480</td><td>forme d'entrée attendue par le réseau</td></tr>
+    <tr><td>Fichiers de calibration des bras</td><td>une recalibration change la correspondance ticks → degrés</td></tr>
+    <tr><td>Position et cadrage de la caméra</td><td>la policy n'a vu que ce point de vue</td></tr>
+    <tr><td>fps (30)</td><td>un chunk de 100 actions est prévu pour ≈ 3,3 s</td></tr>
+    <tr><td><code>--task</code> (SmolVLA uniquement)</td><td>instruction en langage naturel</td></tr>
+  </table></div>
+
+  <h2>Points de rupture fréquents</h2>
+  <div class="warn">
+    <h3>Ce qui casse un contrat sans message d'erreur clair</h3>
+    <ul>
+      <li>Renommer ou ajouter une caméra entre l'enregistrement et le rollout.</li>
+      <li>Refaire la calibration après l'entraînement : mêmes degrés, positions physiques différentes.</li>
+      <li>Boucle d'enregistrement plus lente que 30 Hz : les timestamps restent à 1/30 s alors que le temps réel s'étire.</li>
+      <li>Versions de LeRobot différentes entre le PC et Colab (format du dataset ou du checkpoint).</li>
+      <li>États au rollout très éloignés des démonstrations : valeurs normalisées hors de la plage apprise.</li>
+    </ul>
+  </div>
+
+  <footer>Sources : <code>meta/info.json</code> du dataset, <code>robots/so_follower/</code>, <code>policies/act/configuration_act.py</code>, <code>datasets/dataset_writer.py</code>, <code>scripts/lerobot_record.py</code>.</footer>
+</main>
+</body>
+</html>
